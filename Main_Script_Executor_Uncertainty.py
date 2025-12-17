@@ -7,6 +7,7 @@ Schedule = []
 
 REFERENCES = [
     'Main_Script_Executor_Tr_RO_Eval_RO_Uncertainty.py',
+    'Main_Script_Executor_Tr_PA_Eval_PA_Uncertainty.py',
 ]
 
 for reference in REFERENCES:

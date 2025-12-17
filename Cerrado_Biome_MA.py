@@ -147,6 +147,21 @@ class CERRADO_MA():
         # Storing the images in a list
         self.images_norm.append(image_t1_norm)
         self.images_norm.append(image_t2_norm)
+
+        if args.uncertainty_results_main_path is not None:
+            uncertainty_path = os.path.join(args.uncertainty_results_main_path,'Uncertainty_map.npy')
+    
+            if not os.path.exists(uncertainty_path):
+                raise Exception(f"There is no uncertainty map recorded in: {uncertainty_path}")
+            
+            uncertainty_map = np.load(uncertainty_path)
+            uncertainty_map = np.expand_dims(uncertainty_map, axis=-1)
+            
+            print('uncertainty_map')
+            print(np.shape(uncertainty_map))
+            
+            self.images_norm.append(uncertainty_map)
+
         # Storing the references in a list
         self.references.append(reference_t1)
         self.references.append(reference_t2)
@@ -193,10 +208,10 @@ class CERRADO_MA():
                     self.mask = mask_creation(self.images_norm[0].shape[0], self.images_norm[0].shape[1], int(self.HORIZONTAL_BLOCKS), int(self.VERTICAL_BLOCKS), self.Train_tiles, self.Valid_tiles, self.Undesired_tiles)
 
                 self.corners_coordinates_tr, self.corners_coordinates_vl, reference1_, reference2_, self.pad_tuple, self.class_weights = Corner_Coordinates_Definition_Training(self.mask, self.references[0], self.references[1], args.patches_dimension, args.overlap, args.porcent_of_last_reference_in_actual_reference, args.porcent_of_positive_pixels_in_actual_reference)
-                #sio.savemat(os.path.join(args.save_checkpoint_path,'mask.mat'), {'mask': self.mask})
+                sio.savemat(os.path.join(args.save_checkpoint_path,'mask.mat'), {'mask': self.mask})
             else:
                 self.mask = mask_creation(self.images_norm[0].shape[0], self.images_norm[0].shape[1], int(self.HORIZONTAL_BLOCKS), int(self.VERTICAL_BLOCKS), self.Train_tiles, self.Valid_tiles, self.Undesired_tiles)
-                #sio.savemat(os.path.join(args.save_checkpoint_path,'mask.mat'), {'mask': self.mask})
+                sio.savemat(os.path.join(args.save_checkpoint_path,'mask.mat'), {'mask': self.mask})
                 self.corners_coordinates_tr, self.corners_coordinates_vl, reference1_, reference2_, self.pad_tuple, self.class_weights = Corner_Coordinates_Definition_Training(self.mask, self.references[0], self.references[1], args.patches_dimension, args.overlap, args.porcent_of_last_reference_in_actual_reference, args.porcent_of_positive_pixels_in_actual_reference)
 
             self.references_.append(reference1_)
@@ -206,7 +221,16 @@ class CERRADO_MA():
             self.corners_coordinates_ts, self.pad_tuple, self.k1, self.k2, self.step_row, self.step_col, self.stride, self.overlap = Corner_Coordinates_Definition_Testing(self.mask, args.patches_dimension, args.overlap)
 
         # Performing the corresponding padding into the images
+        print('np.pad')
+        print(len(self.images_norm))
+        
+        print(np.shape(self.images_norm[0]))
+        print(np.shape(self.images_norm[1]))
+        print(np.shape(self.images_norm[2]))
+        
+        print('********')
+        
+        
         self.images_norm_.append(np.pad(self.images_norm[0], self.pad_tuple, mode='symmetric'))
         self.images_norm_.append(np.pad(self.images_norm[1], self.pad_tuple, mode='symmetric'))
-
-        print(np.shape(self.images_norm))
+        self.images_norm_.append(np.pad(self.images_norm[2], self.pad_tuple, mode='symmetric'))

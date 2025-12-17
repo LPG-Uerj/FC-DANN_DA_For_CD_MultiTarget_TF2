@@ -160,6 +160,7 @@ class AMAZON_PA():
                 raise Exception(f"There is no uncertainty map recorded in: {uncertainty_path}")
             
             uncertainty_map = np.load(uncertainty_path)
+            uncertainty_map = np.expand_dims(uncertainty_map, axis=-1)
             
             print('uncertainty_map')
             print(np.shape(uncertainty_map))
@@ -225,7 +226,15 @@ class AMAZON_PA():
             self.corners_coordinates_ts, self.pad_tuple, self.k1, self.k2, self.step_row, self.step_col, self.stride, self.overlap = Corner_Coordinates_Definition_Testing(self.mask, args.patches_dimension, args.overlap)
 
         # Performing the corresponding padding into the images
+        print('np.pad')
+        print(len(self.images_norm))
+        
+        print(np.shape(self.images_norm[0]))
+        print(np.shape(self.images_norm[1]))
+        print(np.shape(self.images_norm[2]))
+        
+        print('********')
+        
         self.images_norm_.append(np.pad(self.images_norm[0], self.pad_tuple, mode='symmetric'))
         self.images_norm_.append(np.pad(self.images_norm[1], self.pad_tuple, mode='symmetric'))
-
-        print(np.shape(self.images_norm))
+        self.images_norm_.append(np.pad(self.images_norm[2], self.pad_tuple, mode='symmetric'))

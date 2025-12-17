@@ -214,11 +214,12 @@ def create_f1_bar_chart(args, experiments, target, result_list, checkpoint_list,
     
     legends = [
         SharedParameters.UPPER_BOUND_SOURCE_ONLY_LABEL,
-        SharedParameters.LOWER_BOUND_LABEL,
-        SharedParameters.SINGLE_TARGET_LABEL,
+        #SharedParameters.LOWER_BOUND_LABEL,
+        #SharedParameters.SINGLE_TARGET_LABEL,
         #SharedParameters.SINGLE_TARGET_AUDIT_LABEL,
-        SharedParameters.MULTI_TARGET_LABEL,
-        SharedParameters.MULTI_SOURCE_LABEL,
+        #SharedParameters.MULTI_TARGET_LABEL,
+        #SharedParameters.MULTI_SOURCE_LABEL,
+        SharedParameters.UPPER_BOUND_SOURCE_ONLY_LABEL_UNCERTAINTY
     ]
 
     #plt.figure(figsize=(6,5))
@@ -226,9 +227,9 @@ def create_f1_bar_chart(args, experiments, target, result_list, checkpoint_list,
         
     bar_1 = result_lists[0]
     bar_2 = result_lists[1]
-    bar_3 = result_lists[2]
-    bar_4 = result_lists[3]
-    bar_5 = result_lists[4]
+    #bar_3 = result_lists[2]
+    #bar_4 = result_lists[3]
+    #bar_5 = result_lists[4]
     #bar_6 = result_lists[5]
 
     width = 0.1
@@ -241,9 +242,9 @@ def create_f1_bar_chart(args, experiments, target, result_list, checkpoint_list,
     
     bar1 = plt.bar(x_pos - 2.5 * (width+spacing), bar_1, width, label=legends[0], color=colors[0], align=align)
     bar2 = plt.bar(x_pos - 1.5 * (width+spacing), bar_2, width, label=legends[1], color=colors[1], align=align)
-    bar3 = plt.bar(x_pos - 0.5 * (width+spacing), bar_3, width, label=legends[2], color=colors[2], align=align)
-    bar4 = plt.bar(x_pos + 0.5 * (width+spacing), bar_4, width, label=legends[3], color=colors[3], align=align)
-    bar5 = plt.bar(x_pos + 1.5 * (width+spacing), bar_5, width, label=legends[4], color=colors[4], align=align)
+    #bar3 = plt.bar(x_pos - 0.5 * (width+spacing), bar_3, width, label=legends[2], color=colors[2], align=align)
+    #bar4 = plt.bar(x_pos + 0.5 * (width+spacing), bar_4, width, label=legends[3], color=colors[3], align=align)
+    #bar5 = plt.bar(x_pos + 1.5 * (width+spacing), bar_5, width, label=legends[4], color=colors[4], align=align)
     #bar6 = plt.bar(x_pos + 2.5 * width, bar_6, width, label=legends[5], color=colors[5], align=align)
     
 
@@ -252,14 +253,13 @@ def create_f1_bar_chart(args, experiments, target, result_list, checkpoint_list,
     #plt.xlabel('Experiments') 
     #plt.title(title,fontsize = 14)  
     #rcParams['axes.titlepad'] = 20 
-    ax.tick_params(axis='x', labelsize=10)
     plt.xticks(x, experiments,fontsize=10)
 
     plt.bar_label(bar1,fmt='%.1f')
     plt.bar_label(bar2,fmt='%.1f')
-    plt.bar_label(bar3,fmt='%.1f')
-    plt.bar_label(bar4,fmt='%.1f')
-    plt.bar_label(bar5,fmt='%.1f')
+    #plt.bar_label(bar3,fmt='%.1f')
+    #plt.bar_label(bar4,fmt='%.1f')
+    #plt.bar_label(bar5,fmt='%.1f')
     #plt.bar_label(bar6,fmt='%.1f')
 
     plt.legend(prop={'size': 10})
@@ -691,7 +691,7 @@ def create_all_charts(args, baseline_paths, baseline_labels,baseline_checkpoints
 
     #title = titles + 'Evaluation of metrics (%) across experiments (Post-Ensemble)'
     #mapTitle = titles + 'Evaluation of mAP (%) across experiments (Post-Ensemble)'
-    file_title = 'boxplot' + titles
+    file_title = 'map_' + target
     title = titles + 'Evaluation of metrics (%) across experiments'
     mapTitle = titles + 'Evaluation of mAP (%) across experiments'
     f1Title = titles + 'Evaluation of F1 (%) across experiments'
@@ -699,14 +699,19 @@ def create_all_charts(args, baseline_paths, baseline_labels,baseline_checkpoints
     uncertainty_title = titles + 'Evaluation of F1-score (%) leveraging uncertainty estimation\nAudit area = 3%'
 
     #file_title = map_file
-    #map_list = create_map_chart(result_path_,labels_,SharedParameters.AVG_MAIN_PATH,SharedParameters.RESULTS_MAIN_PATH,file_title,mapTitle,num_samples,(7,7))
+    map_list = create_map_chart(result_path_,labels_,SharedParameters.AVG_MAIN_PATH,SharedParameters.RESULTS_MAIN_PATH,file_title,mapTitle,num_samples,(7,7))
     #create_map_f1_boxplot(result_path_,labels_,SharedParameters.RESULTS_MAIN_PATH, SharedParameters.RESULTS_MAIN_PATH, file_title)
+
+    compute_f1_audit = [
+        False,
+        False,
+    ]
 
     file_title = metrics_file
     #create_chart(args,labels_,target,result_path_,checkpoint_list_,map_list,SharedParameters.RESULTS_MAIN_PATH,file_title,title)
-    #create_f1_bar_chart(args,labels_,target,result_path_,checkpoint_list_,SharedParameters.RESULTS_MAIN_PATH,file_title,f1Title)
+    #create_f1_bar_chart(args,labels_,target,result_path_,checkpoint_list_,SharedParameters.RESULTS_MAIN_PATH,file_title,f1Title, compute_f1_audit)
     #create_uncertainty_chart(args,labels_,target,result_path_,checkpoint_list_,SharedParameters.RESULTS_MAIN_PATH,f'{file_title}_Uncertainty', uncertainty_title)
-    create_audit_area_chart(baseline_paths, baseline_labels, SharedParameters.RESULTS_MAIN_PATH, f'{file_title}_Audit', upperbound_results_path)
+    #create_audit_area_chart(baseline_paths, baseline_labels, SharedParameters.RESULTS_MAIN_PATH, f'{file_title}_Audit', upperbound_results_path)
     
     
     
