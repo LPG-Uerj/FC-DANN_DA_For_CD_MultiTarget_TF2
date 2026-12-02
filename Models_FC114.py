@@ -510,7 +510,7 @@ class Models():
             
             data = []
             for i in range(len(self.dataset_s)):
-                x_train_s = np.concatenate((self.dataset_s[i].images_norm_[0], self.dataset_s[i].images_norm_[1], self.dataset_s[i].images_norm_[2], reference_t1_s[i], reference_t2_s[i]), axis = 2)
+                x_train_s = np.concatenate((*self.dataset_s[i].images_norm_, reference_t1_s[i], reference_t2_s[i]),axis=2)
                 data.append(x_train_s)
             
             # Domain indexs configuration
